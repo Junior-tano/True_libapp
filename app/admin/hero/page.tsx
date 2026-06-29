@@ -99,8 +99,8 @@ export default function AdminHeroPage() {
     setFormData(prev => ({ ...prev, image: base64 }))
   }
 
-  // CORRECTION : seul le titre est obligatoire. Description et boutons sont optionnels.
-  const isFormValid = formData.title.trim().length > 0
+  // Titre optionnel : le formulaire est toujours valide (au moins un champ suffit)
+  const isFormValid = true
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -109,8 +109,8 @@ export default function AdminHeroPage() {
     setSubmitError("")
 
     const slideData = {
-      title: formData.title.trim(),
-      subtitle: formData.subtitle.trim(),
+      title: formData.title.trim() || undefined,
+      subtitle: formData.subtitle.trim() || undefined,
       description: formData.description.trim() || undefined,
       image: formData.image.trim() || undefined,
       buttonText: formData.buttonText.trim() || undefined,
@@ -227,7 +227,7 @@ export default function AdminHeroPage() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="col-span-2 space-y-2">
                       <Label htmlFor="title" className="text-sm font-medium">
-                        Titre <span className="text-destructive">*</span>
+                        Titre <span className="text-muted-foreground text-xs">(optionnel)</span>
                       </Label>
                       <Input
                         id="title"
@@ -235,7 +235,6 @@ export default function AdminHeroPage() {
                         onChange={(e) => setFormData({...formData, title: e.target.value})}
                         placeholder="Bienvenue dans notre Librairie"
                         className="bg-muted/50 border-0 focus-visible:ring-1 focus-visible:ring-primary"
-                        required
                       />
                     </div>
 

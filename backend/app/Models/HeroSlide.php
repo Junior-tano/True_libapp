@@ -28,6 +28,7 @@ class HeroSlide extends Model
      */
     protected $casts = [
         'is_active'   => 'boolean',
+        'title'       => 'string',
         'subtitle'    => 'string',
         'button_text' => 'string',
         'button_link' => 'string',
@@ -35,11 +36,10 @@ class HeroSlide extends Model
 
     /**
      * Valeurs par défaut pour les champs optionnels.
-     * Évite que is_active soit null lors de la création si
-     * le frontend omet le champ.
      */
     protected $attributes = [
         'is_active' => true,
+        'title'     => '',
         'subtitle'  => '',
     ];
 }

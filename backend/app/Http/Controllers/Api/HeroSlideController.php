@@ -11,12 +11,11 @@ class HeroSlideController extends CrudController
     /**
      * Règles de validation pour les Hero Slides.
      *
-     * CORRECTION : 'description' passe de 'required' à 'nullable' pour
-     * que le champ soit réellement optionnel, comme demandé dans le formulaire
-     * admin et frontoffice.
+     * Tous les champs sont optionnels (nullable) pour permettre
+     * l'enregistrement d'un slide même sans titre ni sous-titre.
      */
     protected array $rules = [
-        'title'       => 'required|string|max:255',
+        'title'       => 'nullable|string|max:255',
         'subtitle'    => 'nullable|string|max:255',
         'description' => 'nullable|string',
         'image'       => 'nullable|string',
