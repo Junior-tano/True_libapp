@@ -99,7 +99,8 @@ export default function AdminHeroPage() {
     setFormData(prev => ({ ...prev, image: base64 }))
   }
 
-  const isFormValid = formData.title.trim().length > 0 && formData.description.trim().length > 0
+  // CORRECTION : seul le titre est obligatoire. Description et boutons sont optionnels.
+  const isFormValid = formData.title.trim().length > 0
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -110,7 +111,7 @@ export default function AdminHeroPage() {
     const slideData = {
       title: formData.title.trim(),
       subtitle: formData.subtitle.trim(),
-      description: formData.description.trim(),
+      description: formData.description.trim() || undefined,
       image: formData.image.trim() || undefined,
       buttonText: formData.buttonText.trim() || undefined,
       buttonLink: formData.buttonLink.trim() || undefined,
@@ -138,7 +139,7 @@ export default function AdminHeroPage() {
     setFormData({
       title: slide.title,
       subtitle: slide.subtitle,
-      description: slide.description,
+      description: slide.description || "",
       image: slide.image || "",
       buttonText: slide.buttonText || "",
       buttonLink: slide.buttonLink || "",
@@ -253,7 +254,7 @@ export default function AdminHeroPage() {
 
                     <div className="col-span-2 space-y-2">
                       <Label htmlFor="description" className="text-sm font-medium">
-                        Description <span className="text-destructive">*</span>
+                        Description <span className="text-muted-foreground text-xs">(optionnel)</span>
                       </Label>
                       <Textarea
                         id="description"
@@ -262,7 +263,6 @@ export default function AdminHeroPage() {
                         placeholder="Découvrez des enseignements et ressources pour votre édification..."
                         rows={3}
                         className="bg-muted/50 border-0 focus-visible:ring-1 focus-visible:ring-primary resize-none"
-                        required
                       />
                     </div>
                   </div>
@@ -522,9 +522,11 @@ export default function AdminHeroPage() {
                       )}
                     </div>
                     <p className="text-sm text-muted-foreground mb-1">{slide.subtitle}</p>
-                    <p className="text-sm text-muted-foreground line-clamp-1">
-                      {slide.description}
-                    </p>
+                    {slide.description && (
+                      <p className="text-sm text-muted-foreground line-clamp-1">
+                        {slide.description}
+                      </p>
+                    )}
                     {slide.buttonText && (
                       <p className="text-xs text-primary mt-2">
                         Bouton: {slide.buttonText} → {slide.buttonLink}

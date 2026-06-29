@@ -12,7 +12,7 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->string('subtitle')->nullable();
-            $table->text('description');
+            $table->text('description')->nullable();
             $table->longText('image')->nullable();
             $table->string('button_text')->nullable();
             $table->string('button_link')->nullable();

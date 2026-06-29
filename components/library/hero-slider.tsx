@@ -91,12 +91,14 @@ export function HeroSlider() {
           })}
         </h1>
 
-        {/* Description */}
-        <p className="text-base md:text-lg lg:text-xl text-white/90 leading-relaxed mb-10 max-w-2xl drop-shadow">
-          {slide.description}
-        </p>
+        {/* Description (optionnelle) */}
+        {slide.description && (
+          <p className="text-base md:text-lg lg:text-xl text-white/90 leading-relaxed mb-10 max-w-2xl drop-shadow">
+            {slide.description}
+          </p>
+        )}
 
-        {/* Boutons */}
+        {/* Boutons (optionnels) */}
         {slide.buttonText && slide.buttonLink && (
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Button
