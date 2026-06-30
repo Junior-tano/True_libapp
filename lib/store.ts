@@ -1,7 +1,8 @@
 "use client"
 
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { persist, createJSONStorage } from 'zustand/middleware'
+import { idbStorage } from './idb-storage'
 import type { Podcast, Video, Ebook, PhysicalBook, Order, EbookOrder, SiteSettings, UpcomingProgram, HeroSlide, ContactMessage, ShippingDelays } from './types'
 import { mockSiteSettings, shippingFees as defaultShippingFees, defaultShippingDelays } from './mock-data'
 import { api } from './api'
@@ -449,6 +450,7 @@ export const useStore = create<StoreState>()(
     {
       name: 'ccr-library-store',
       version: 9,
+      storage: createJSONStorage(() => idbStorage),
       migrate: (persistedState: unknown, version: number) => {
         const state = persistedState as Partial<StoreState>
         if (version < 5) {
